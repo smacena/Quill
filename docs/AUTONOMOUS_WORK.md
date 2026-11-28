@@ -22,7 +22,8 @@ Trabalhe de forma autônoma e completa até o fim do projeto indicado.
 - Textos de interface precisam ser discutidos no início (por exemplo, idiomas). Idiomas já aprovados pelo dono; o inglês também precisa ser testado como os demais.
 - Não apagar branches, não reescrever histórico e não publicar nada fora do repositório sem autorização explícita.
 - Só escreva ao dono no fim de um bloco. As verificações rodam no CI, para não consumir nada meu.
-- Juntar várias correções num commit só e ler só a linha final do CI, não o log. Se faltar o motivo, aumente um pouco o trecho do log, sem ler tudo.
+- Commits pequenos, mas enviar em lote: um push por bloco, para que o CI rode uma vez por bloco e não uma vez por commit.
+- Ao ler o CI, olhe o resultado de cada job e o nome do passo que falhou. Se faltar o motivo, aumente um pouco o trecho do log, sem ler tudo.
 
 ## Entrada que só o dono pode dar (uma vez)
 
@@ -35,7 +36,8 @@ Trabalhe de forma autônoma e completa até o fim do projeto indicado.
    O que for impossível aqui, você diz no relatório em vez de pular calado.
 2. **Testar o que eu vou usar, não o seu build.** O produto é o .app dentro do .dmg,
    instalado em /Applications num macOS sem ferramentas de desenvolvedor. Um programa que
-   só roda na sua pasta de build não está testado.
+   só roda na sua pasta de build não está testado. No CI, isso vale como aproximação, porque
+   o runner tem Xcode instalado.
 3. **Testar fora do padrão.** Todos os idiomas, todos os temas, modo claro e escuro,
    primeira execução sem configuração nenhuma. É aí que moram os piores defeitos; em inglês
    com o tema padrão tudo parece funcionar.
@@ -65,7 +67,7 @@ Trabalhe de forma autônoma e completa até o fim do projeto indicado.
   compilar, testar, tirar capturas de tela e empacotar. Não finja ter testado.
 - **Compilação e testes no GitHub Actions**, para poupar o MacBook do dono. Ele não compila nem
   testa no dia a dia. O que só dá para testar num Mac real (VoiceOver, modo escuro com troca
-  real, Intel se o MacBook for Intel) vai para o arquivo `docs/MAC_BATCH.md`, como item de lote.
+  real) vai para o arquivo `docs/MAC_BATCH.md`, como item de lote.
   O dono roda o lote inteiro de uma vez no MacBook, de vez em quando, com um único comando que
   gera um relatório. Não há testes soltos no MacBook durante o trabalho.
   No CI, esses testes valem como **aproximação** (por exemplo, modo escuro simulado ou checagem
@@ -76,7 +78,9 @@ Trabalhe de forma autônoma e completa até o fim do projeto indicado.
   programa não abria janela nenhuma num sistema limpo.
 - **Assinatura, sem notarização** (decisão do dono). Assinatura ad-hoc no .app e instrução de
   `xattr` no README para o Gatekeeper. Teste o caminho real: baixar, montar, arrastar e abrir.
-- **Apple Silicon e Intel**: diga em qual arquitetura testou e, se for universal, teste as duas.
+- **Arquitetura**: o MacBook do dono é M1 (Apple Silicon). Os runners do CI (macos-14/macos-15) são
+  Apple Silicon, então Intel não é testado. Intel fica como "não testado" no relatório, mesmo se o
+  binário for universal. Diga em qual arquitetura testou.
 - **Permissões do sistema** (acesso a Documentos, Downloads, Área de Trabalho) só aparecem num
   Mac limpo, não no seu build.
 - **Atalhos e menus do Mac**: Cmd em vez de Ctrl, barra de menus global, menu do aplicativo
