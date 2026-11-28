@@ -38,6 +38,7 @@ O arquivo tem que ter, no mínimo:
 - **Os comandos que não produzem efeito observável**, classificados um a um: *legítimo* (diga qual precondição falta no documento de teste) ou *diferença contra o Notepad++* (cite o trecho do código dele).
 - **Tudo que ficou sem teste**, com a **causa confirmada por evidência gravada pelo CI**, não suposta, e a **mudança concreta** que resolve. Se a causa é só hipótese, o arquivo diz "provável" e o que a confirmaria.
 - **Diferenças conhecidas ainda abertas** contra o Notepad++.
+- **Entradas lidas de outros arquivos e contadas como itens:** `docs/DEFEITOS-DO-DONO.md` (defeitos achados no uso real) e `docs/DIVERGENCIAS.md` (testes que falharam no CI e foram retirados do commit). Nenhum dos dois é uma segunda lista de pendências: o gerador os lê e os soma.
 - **Volume pendente em itens**, separando **código** de **teste**, e dizendo o que é **medido** e o que é **palpite**.
 - **O que o arquivo NÃO mede** (seção 8), com o motivo e se conta ou não para o "completo".
 - **A definição de pronto** e a distância dela, em números.
@@ -114,3 +115,29 @@ Este prompt substitui o `CLAUDE.md`, que o projeto não usa. Quem começa uma se
 Leia docs/AUTONOMOUS_WORK.md e docs/DEFINICAO-DE-PRONTO.md antes de qualquer trabalho. O docs/COBERTURA.md é a ÚNICA lista de pendências: gerada pelo CI, nunca editada à mão, e o programa está pronto quando ele mostrar 0 itens (contando os defeitos que os testes novos acharem).
 Mudança no gerador que reduza o que ele conta precisa de aprovação do dono. Resultado esperado de todo teste vem do código do Notepad++, citado. Não compile nem teste no computador de trabalho nem no MacBook do dono: use o CI. Nunca escreva a expressão de pular CI no texto de um commit. git pull --rebase antes de empurrar. Leia só o fim do log do CI. Relatório curto por bloco.
 ```
+
+## 10. Duas fases: primeiro o zero, depois a "segunda temporada"
+
+- **Fase 1:** o `COBERTURA.md` chega a **0 itens** (seção 2). Esta é a definição de pronto do dono e **não muda no meio do caminho**.
+- **Fase 2 (segunda temporada):** só começa depois do zero e **não conta para ele**. Fica como **uma seção do próprio `COBERTURA.md`**, nunca como outra lista. Técnicas que acham defeito **sem teste de resultado**:
+  - **AddressSanitizer e UBSan** rodando o autoteste (passo novo no CI): acham uso de memória liberada, estouro de buffer e comportamento indefinido. **[Mac]** Use também o Thread Sanitizer se houver concorrência, e o Instruments/`leaks` para vazamento.
+  - **Teste de estresse:** abrir e fechar milhares de vezes, arquivos de 100 MB, mil abas, com limite de memória e de tempo.
+  - **Arquivos aleatórios (fuzzing simples):** abrir bytes inválidos e exigir que o programa continue de pé.
+  - **Queda e recuperação em laço:** `kill -9` em momentos diferentes e conferir a sessão.
+  - O que a Fase 2 achar entra numa lista própria dessa seção, para não mover a definição da Fase 1.
+- **Enquanto isso, o dono já pode usar o programa.** Queda durante o uso real é justamente o que a Fase 2 caça: o dono anota o que estava fazendo e conta.
+
+## 11. Mais lições (continuação da seção 6)
+
+16. **Um comando que vai para segundo plano pode terminar sem ter feito o `push`.** Depois de empurrar, confira no remoto (`git fetch` e `git status`) em vez de supor.
+17. **Quem acha defeito por uma técnica diferente (sanitizador, pilha de erro) acha outro tipo de defeito.** Não espere que teste de resultado ache tudo: planeje a Fase 2.
+18. **Passe o que for útil de outra branch**, depois de olhar o diff e **sem os diagnósticos provisórios** (complementa a lição 13).
+19. **Procedimento do CI que grava de volta no repositório:** use `git pull --rebase --autostash`, tente algumas vezes e **falhe de forma visível** se não conseguir. Um laço que termina "com sucesso" mesmo sem ter gravado esconde o erro.
+20. **Gestos do usuário que nenhum comando de menu cobre ficam sem teste se ninguém os simula.** No Linux, arrastar um arquivo da pasta para o editor não abria o arquivo, e o autoteste não pegou porque só disparava comandos de menu. **[Mac]** Teste explicitamente: arrastar arquivo do Finder para a janela, para o ícone do Dock e para a área do editor; arrastar pasta; arrastar vários arquivos; abrir por "Abrir com" e por duplo clique. Simule o evento de soltar no teste automático e confira que as abas abriram.
+21. **O `.app` é autocontido.** Empacote as bibliotecas dentro dele e confira num macOS limpo, sem Homebrew nem nada do desenvolvimento.
+22. **O dono acha defeitos de uso real que o CI não acha.** Todo defeito achado por ele entra na lista única como item (defeito e teste faltando) e é corrigido com teste permanente, no mesmo bloco de trabalho dos itens parecidos.
+23. **Abrir um arquivo tem que escolher a linguagem pela extensão, colorir e marcar o item no menu.** No Linux, um `.js` abria como texto simples e o menu Language não marcava o tipo. **[Mac]** Teste: abrir um arquivo de cada extensão que o Notepad++ conhece e conferir a linguagem ativa, o item marcado no menu e que há estilos aplicados no texto.
+24. **Texto do app que não passa pela tradução fica em inglês no idioma do usuário.** No Linux, o submenu "More" e várias Preferências ficaram sem tradução em português. **[Mac]** Teste automático: abra menus, diálogos e Preferências em cada idioma e liste toda palavra que ficou em inglês. (Complementa a regra de estrutura de menus do `AUTONOMOUS_WORK.md`.)
+25. **Menus: cada item aparece uma vez só e o clique tem efeito.** No Linux, "Normal text" apareceu duplicado e não fazia nada. **[Mac]** Teste: percorrer todos os menus, falhar em item duplicado e em clique sem efeito. Inclua o menu de plugins e o efeito de cada comando de plugin (por exemplo, comparar deixa os dois documentos lado a lado e as diferenças marcadas).
+26. **Defeitos do dono ficam num arquivo de entrada** (`docs/DEFEITOS-DO-DONO.md`) que o gerador do `COBERTURA.md` lê e conta, em vez de uma segunda lista de pendências.
+27. **Teste que falha no CI e é retirado do commit não pode sumir.** Grave o caso num arquivo (`docs/DIVERGENCIAS.md`: comando, resultado esperado, o que o CI mostrou) e o gerador conta cada divergência como item de código a investigar. Não mude o resultado esperado para fazer o teste passar: pode ser defeito do produto.
