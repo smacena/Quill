@@ -1,6 +1,6 @@
 # Definição de "pronto" e regras de trabalho: Quill para Mac
 
-Este arquivo é citado no `docs/AUTONOMOUS_WORK.md`. Nasceu do projeto Quill para Linux, onde a falta destas regras custou muitas voltas, muitas listas soltas e muito uso de tokens. Os pontos marcados **[Mac]** são específicos do Quill para Mac.
+Este arquivo é citado no `docs/AUTONOMOUS_WORK.md`. Ele é alimentado por versões externas do mesmo documento: as seções 1 a 13 da versão externa já foram incorporadas (adaptadas ao Mac, sem modelo menor, sem Intel, sem notarização). Ao receber uma versão nova, incorpore só o que for novo, a partir da seção 14 da versão externa, e não repita o que já foi decidido. Nasceu do projeto Quill para Linux, onde a falta destas regras custou muitas voltas, muitas listas soltas e muito uso de tokens. Os pontos marcados **[Mac]** são específicos do Quill para Mac.
 
 ---
 
