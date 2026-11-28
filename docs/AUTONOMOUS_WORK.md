@@ -78,9 +78,8 @@ Trabalhe de forma autônoma e completa até o fim do projeto indicado.
   programa não abria janela nenhuma num sistema limpo.
 - **Assinatura, sem notarização** (decisão do dono). Assinatura ad-hoc no .app e instrução de
   `xattr` no README para o Gatekeeper. Teste o caminho real: baixar, montar, arrastar e abrir.
-- **Arquitetura**: o MacBook do dono é M1 (Apple Silicon). Os runners do CI (macos-14/macos-15) são
-  Apple Silicon, então Intel não é testado. Intel fica como "não testado" no relatório, mesmo se o
-  binário for universal. Diga em qual arquitetura testou.
+- **Arquitetura**: o MacBook do dono é M1 (Apple Silicon). Teste em Apple Silicon. Diga em qual
+  arquitetura testou.
 - **Permissões do sistema** (acesso a Documentos, Downloads, Área de Trabalho) só aparecem num
   Mac limpo, não no seu build.
 - **Atalhos e menus do Mac**: Cmd em vez de Ctrl, barra de menus global, menu do aplicativo
