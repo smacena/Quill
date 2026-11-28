@@ -24,6 +24,7 @@ Trabalhe de forma autônoma e completa até o fim do projeto indicado.
 - Só escreva ao dono no fim de um bloco. As verificações rodam no CI, para não consumir nada meu.
 - Commits pequenos, mas enviar em lote: um push por bloco, para que o CI rode uma vez por bloco e não uma vez por commit.
 - Ao ler o CI, olhe o resultado de cada job e o nome do passo que falhou. Se faltar o motivo, aumente um pouco o trecho do log, sem ler tudo.
+- **Definição de pronto:** `docs/DEFINICAO-DE-PRONTO.md`. A única lista de pendências é `docs/COBERTURA.md`, gerada pelo CI. Enquanto ele não existir, `docs/FULL_PARITY.md` é a lista provisória. Se algum documento antigo contradisser este, vale este arquivo e o `DEFINICAO-DE-PRONTO.md`.
 
 ## Entrada que só o dono pode dar (uma vez)
 
