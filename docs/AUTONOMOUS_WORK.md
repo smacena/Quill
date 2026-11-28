@@ -22,6 +22,7 @@ Trabalhe de forma autônoma e completa até o fim do projeto indicado.
 - Textos de interface precisam ser discutidos no início (por exemplo, idiomas). Idiomas já aprovados pelo dono; o inglês também precisa ser testado como os demais.
 - Não apagar branches, não reescrever histórico e não publicar nada fora do repositório sem autorização explícita.
 - Só escreva ao dono no fim de um bloco. As verificações rodam no CI, para não consumir nada meu.
+- Juntar várias correções num commit só e ler só a linha final do CI, não o log. Se faltar o motivo, aumente um pouco o trecho do log, sem ler tudo.
 
 ## Entrada que só o dono pode dar (uma vez)
 
